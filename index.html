@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Omni References Prompt-Setlist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="header-row">
+      <h1>Omni References Prompt-Setlist</h1>
+      <button type="button" id="randomBtn" class="secondary-btn">Shuffle</button>
+    </div>
+
+    <!-- 1. UPLOAD REFERENCES -->
+    <div class="upload-card">
+      <div class="upload-header">
+        <label for="refImages">1. Upload References:</label>
+        <button type="button" id="clearAllBtn" class="clear-btn" hidden>Clear All</button>
+      </div>
+      <input type="file" id="refImages" accept="image/*" multiple>
+      <div id="galleryWrapper" class="gallery-grid" hidden></div>
+    </div>
+
+    <!-- 2. VIDEO SETTINGS -->
+    <div class="section-divider">2. Video Settings</div>
+    <div class="domo-panel">
+      <div class="setting-block">
+        <label>Ratio</label>
+        <div class="pill-row" id="ratioGroup">
+          <button type="button" class="pill-opt active" data-value="Auto">Auto</button>
+          <button type="button" class="pill-opt" data-value="3:4 vertical">3:4</button>
+          <button type="button" class="pill-opt" data-value="4:3 landscape">4:3</button>
+          <button type="button" class="pill-opt" data-value="9:16 vertical">9:16</button>
+          <button type="button" class="pill-opt" data-value="16:9 widescreen">16:9</button>
+          <button type="button" class="pill-opt" data-value="1:1 square">1:1</button>
+        </div>
+      </div>
+
+      <div class="setting-block">
+        <div class="duration-header">
+          <label for="durationSlider">Duration</label>
+          <span id="durationBadge" class="green-badge">4s (1.0s per clip)</span>
+        </div>
+        <div class="domo-slider-box">
+          <span id="durationValueText" class="domo-duration-num">4s</span>
+          <div class="domo-discrete-track" id="discreteTrack">
+            <input type="range" id="durationSlider" min="4" max="30" value="4" step="1" aria-label="Duration">
+            <div class="domo-ticks-row" id="ticksContainer" aria-hidden="true"></div>
+            <div class="domo-thumb-layer" aria-hidden="true">
+              <div class="domo-mint-thumb" id="mintThumb"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 8px;">
+        <div class="setting-block" style="margin-bottom: 0;">
+          <label>Resolution</label>
+          <div class="pill-row" id="resGroup">
+            <button type="button" class="pill-opt active" data-value="480P">480P</button>
+            <button type="button" class="pill-opt" data-value="720P">720P</button>
+            <button type="button" class="pill-opt" data-value="1080P">1080P</button>
+            <button type="button" class="pill-opt" data-value="native 4K">4K</button>
+          </div>
+        </div>
+
+        <div class="setting-block" style="margin-bottom: 0;">
+          <label>Audio</label>
+          <div class="pill-row" id="audioGroup">
+            <button type="button" class="pill-opt active" data-value="ON">On</button>
+            <button type="button" class="pill-opt" data-value="OFF">Off</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. POSE, EXPRESSION & BLINK -->
+    <div class="section-divider">3. Pose, Expression, Blink & Voice Tone</div>
+    <div class="grid-2">
+      <div class="control-group">
+        <label for="poseSelect">Model Pose:</label>
+        <select id="poseSelect">
+          <option value="Standing upright in a confident editorial stance">Standing Upright (Editorial)</option>
+          <option value="Standing relaxed with weight shifted onto one hip">Standing Relaxed (Hip Shift)</option>
+          <option value="Standing with one hand in pocket and slight shoulder turn">Standing (Hand in Pocket)</option>
+          <option value="Standing with both hands tucked into pockets casually">Standing (Both Hands in Pockets)</option>
+          <option value="Standing with arms crossed casually and chin slightly raised">Standing (Arms Crossed)</option>
+          <option value="Hands resting lightly on hips in a poised fashion stance">Hands on Hips (Poised)</option>
+          <option value="One hand resting on hip while the other arm hangs relaxed">One Hand on Hip</option>
+          <option value="Leaning casually against a nearby surface">Leaning Casually</option>
+          <option value="Leaning back with elbows resting on a railing or counter">Leaning Back on Railing</option>
+          <option value="Slowly walking forward toward the camera">Slow Walk Forward</option>
+          <option value="Walking casually while glancing toward the lens">Casual Candid Walk</option>
+          <option value="Walking away and glancing back over one shoulder">Walk Away & Look Back</option>
+          <option value="Stepping forward onto one foot in a dynamic mid-stride pose">Dynamic Mid-Stride Pose</option>
+          <option value="Standing still and slowly turning upper torso">Slow Torso Turn</option>
+          <option value="Over-the-shoulder look back while standing poised">Over-the-Shoulder Look Back</option>
+          <option value="Side profile stance with head turned toward the camera">Side Stance (Head Turned)</option>
+          <option value="Dynamic contrapposto fashion pose with arms relaxed">Contrapposto Fashion Pose</option>
+          <option value="Twirling gently so fabric and hair flow naturally">Gentle Spin / Twirl</option>
+          <option value="Half-turn spin pausing smoothly toward the camera">Half-Turn Spin & Pause</option>
+          <option value="Adjusting hair softly with one hand while posing">Hand Touching Hair</option>
+          <option value="Running fingers gently through loose hair">Running Fingers Through Hair</option>
+          <option value="Resting one hand lightly near collarbone or neck">Hand Near Collarbone</option>
+          <option value="Touching chin or jawline lightly in a thoughtful pose">Hand Touching Chin</option>
+          <option value="Adjusting jacket collar, lapel, or sleeve cuff">Adjusting Collar / Cuff</option>
+          <option value="Holding sunglasses or eyewear lightly with one hand">Holding Sunglasses</option>
+          <option value="Raising one hand in a friendly casual wave">Friendly Casual Wave</option>
+          <option value="Throwing a playful peace sign near face">Playful Peace Sign</option>
+          <option value="Making a cute hand-heart gesture">Cute Hand-Heart Gesture</option>
+          <option value="Stretching arms overhead in a relaxed morning stretch">Relaxed Overhead Stretch</option>
+          <option value="Seated casually with poised, relaxed posture">Seated Pose (Casual)</option>
+          <option value="Seated leaning slightly forward toward the camera">Seated (Leaning Forward)</option>
+          <option value="Seated with legs crossed neatly and hands on lap">Seated (Legs Crossed)</option>
+          <option value="Seated sideways on a chair with arm resting over the backrest">Seated Sideways on Chair</option>
+          <option value="Perching casually on the edge of a table, step, or hood">Perching on Edge</option>
+          <option value="Crouching low in an edgy streetwear fashion pose">Low Streetwear Crouch</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="expressionSelect">Facial Expression:</label>
+        <select id="expressionSelect">
+          <option value="Cute warm smile with bright, approachable energy">Cute Warm Smile</option>
+          <option value="Soft subtle closed-lip smile">Soft Subtle Smile</option>
+          <option value="Radiant open-mouthed joyful smile">Radiant Joyful Smile</option>
+          <option value="Playful charming grin with a slight head tilt">Playful Charming Grin</option>
+          <option value="Sweet shy smile with slightly softened eyes">Sweet Shy Smile</option>
+          <option value="Bright beaming smile with crinkled happy eyes">Beaming Eyes-Crinkled Smile</option>
+          <option value="Gentle nostalgic smile with relaxed shoulders">Gentle Nostalgic Smile</option>
+          <option value="Playful cute pout with raised eyebrows">Playful Cute Pout</option>
+          <option value="Cheeky puffed-cheek cute expression">Cheeky Puffed-Cheek Cute</option>
+          <option value="Playful tongue-out grin with lively energy">Playful Tongue-Out Grin</option>
+          <option value="Flirty playful wink with a sweet smile">Flirty Wink & Smile</option>
+          <option value="Calm, serene high-fashion editorial expression">Serene Editorial (Neutral)</option>
+          <option value="Stoic, poised runway model expression">Stoic Runway Model</option>
+          <option value="Confident fierce runway gaze with relaxed lips">Confident Fierce Gaze</option>
+          <option value="Sultry, slightly parted lips with intense eye contact">Sultry Parted-Lip Gaze</option>
+          <option value="Cool, aloof high-fashion expression with chin tilted up">Cool Aloof Chin-Up</option>
+          <option value="Gentle candid laugh turning into a sweet smile">Candid Laugh to Smile</option>
+          <option value="Hearty joyful laugh with head tilted back slightly">Hearty Joyful Laugh</option>
+          <option value="Suppressed giggle with lips pressed together">Suppressed Cute Giggle</option>
+          <option value="Cool effortless half-smirk">Effortless Half-Smirk</option>
+          <option value="Confident knowing smirk with one eyebrow slightly raised">Knowing Smirk & Raised Brow</option>
+          <option value="Dreamy soft expression looking slightly off-camera">Dreamy Soft Look</option>
+          <option value="Wistful, romantic gaze looking toward the light">Wistful Romantic Gaze</option>
+          <option value="Thoughtful, introspective expression gazing into the distance">Thoughtful Distant Gaze</option>
+          <option value="Curious head tilt with wide, attentive eyes">Curious Head Tilt</option>
+          <option value="Pleasantly surprised expression with wide bright eyes">Pleasantly Surprised</option>
+          <option value="Playfully shocked expression with slightly open mouth">Playfully Shocked</option>
+          <option value="Warm conversational expression as if talking to a friend">Warm Conversational</option>
+          <option value="Animated, expressive storytelling face">Animated Storytelling</option>
+          <option value="Focused, intense cinematic expression">Focused Cinematic Gaze</option>
+          <option value="Determined, fierce action-ready expression">Determined Fierce Look</option>
+          <option value="Peaceful, eyes-closed serene expression enjoying the moment">Peaceful Eyes-Closed</option>
+          <option value="Relaxed, sleepy-cozy morning expression">Cozy Relaxed Morning Look</option>
+          <option value="Mischievous, playful side-eye glance with a tiny smile">Mischievous Side-Eye</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="blinkSelect">Blink & Eye Movement:</label>
+        <select id="blinkSelect">
+          <option value="Natural soft blink mid-clip while maintaining warm eye contact">Natural Soft Blink</option>
+          <option value="Slow graceful blink halfway through the clip">Slow Graceful Blink</option>
+          <option value="Two quick natural blinks with lively eye movement">Two Quick Natural Blinks</option>
+          <option value="Playful slow blink followed by a tiny cute wink">Cute Blink + Subtle Wink</option>
+          <option value="Eyes glance slightly to the side, blink softly, then return to camera">Glance Away & Soft Blink</option>
+          <option value="Steady unbroken eye contact with no blink">Steady Gaze (No Blink)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="voiceStyle">Voice Tone:</label>
+        <select id="voiceStyle">
+          <option value="Natural, warm conversational female voice, clear lip-sync">Natural Warm Female Voice</option>
+          <option value="Playful, upbeat energetic young voice, clear lip-sync">Playful Upbeat Voice</option>
+          <option value="Soft, calm gentle whisper-like tone, clear lip-sync">Soft Gentle Tone</option>
+          <option value="Confident, smooth cinematic voice, clear lip-sync">Confident Cinematic Voice</option>
+          <option value="Natural, relaxed male voice, clear lip-sync">Natural Male Voice</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 4. 4-CLIP TIMELINE: CAMERA VIEW, ACTION & SPOKEN LINE -->
+    <div class="section-divider">4. 4-Clip Timeline: Camera View, Action & Spoken Line (Duration ÷ 4)</div>
+    <div class="grid-2">
+      <!-- TIMELINE 1 -->
+      <div class="domo-panel" style="margin-bottom: 0;">
+        <div class="control-group">
+          <label for="cam01" id="labelCam1">0.0–1.0s:</label>
+          <select id="cam01">
+            <option value="Front view" selected>Front View</option>
+            <option value="Front three-quarter view from the right">Front Three-Quarter (Right)</option>
+            <option value="Front three-quarter view from the left">Front Three-Quarter (Left)</option>
+            <option value="Side profile view">Side Profile View</option>
+            <option value="Rear three-quarter view from the right">Rear Three-Quarter (Right)</option>
+            <option value="Rear three-quarter view from the left">Rear Three-Quarter (Left)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="act01">Action:</label>
+          <textarea id="act01" rows="1" class="stretch-box"></textarea>
+        </div>
+        <div class="control-group" style="margin-bottom: 0;">
+          <label for="talk01">Spoken Line:</label>
+          <textarea id="talk01" rows="1" class="stretch-box"></textarea>
+        </div>
+      </div>
+
+      <!-- TIMELINE 2 -->
+      <div class="domo-panel" style="margin-bottom: 0;">
+        <div class="control-group">
+          <label for="cam12" id="labelCam2">1.0–2.0s:</label>
+          <select id="cam12">
+            <option value="Front view">Front View</option>
+            <option value="Front three-quarter view from the right" selected>Front Three-Quarter (Right)</option>
+            <option value="Front three-quarter view from the left">Front Three-Quarter (Left)</option>
+            <option value="Side profile view">Side Profile View</option>
+            <option value="Rear three-quarter view from the right">Rear Three-Quarter (Right)</option>
+            <option value="Rear three-quarter view from the left">Rear Three-Quarter (Left)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="act12">Action:</label>
+          <textarea id="act12" rows="1" class="stretch-box"></textarea>
+        </div>
+        <div class="control-group" style="margin-bottom: 0;">
+          <label for="talk12">Spoken Line:</label>
+          <textarea id="talk12" rows="1" class="stretch-box"></textarea>
+        </div>
+      </div>
+
+      <!-- TIMELINE 3 -->
+      <div class="domo-panel" style="margin-bottom: 0;">
+        <div class="control-group">
+          <label for="cam23" id="labelCam3">2.0–3.0s:</label>
+          <select id="cam23">
+            <option value="Front view">Front View</option>
+            <option value="Front three-quarter view from the right">Front Three-Quarter (Right)</option>
+            <option value="Front three-quarter view from the left">Front Three-Quarter (Left)</option>
+            <option value="Side profile view" selected>Side Profile View</option>
+            <option value="Rear three-quarter view from the right">Rear Three-Quarter (Right)</option>
+            <option value="Rear three-quarter view from the left">Rear Three-Quarter (Left)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="act23">Action:</label>
+          <textarea id="act23" rows="1" class="stretch-box"></textarea>
+        </div>
+        <div class="control-group" style="margin-bottom: 0;">
+          <label for="talk23">Spoken Line:</label>
+          <textarea id="talk23" rows="1" class="stretch-box"></textarea>
+        </div>
+      </div>
+
+      <!-- TIMELINE 4 -->
+      <div class="domo-panel" style="margin-bottom: 0;">
+        <div class="control-group">
+          <label for="cam34" id="labelCam4">3.0–4.0s:</label>
+          <select id="cam34">
+            <option value="Front view">Front View</option>
+            <option value="Front three-quarter view from the right">Front Three-Quarter (Right)</option>
+            <option value="Front three-quarter view from the left">Front Three-Quarter (Left)</option>
+            <option value="Side profile view">Side Profile View</option>
+            <option value="Rear three-quarter view from the right" selected>Rear Three-Quarter (Right)</option>
+            <option value="Rear three-quarter view from the left">Rear Three-Quarter (Left)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="act34">Action:</label>
+          <textarea id="act34" rows="1" class="stretch-box"></textarea>
+        </div>
+        <div class="control-group" style="margin-bottom: 0;">
+          <label for="talk34">Spoken Line:</label>
+          <textarea id="talk34" rows="1" class="stretch-box"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. DETAILS -->
+    <div class="control-group" style="margin-top: 16px;">
+      <label for="extraNotes">5. Details:</label>
+      <textarea id="extraNotes" rows="1" class="stretch-box"></textarea>
+    </div>
+
+    <button id="generateBtn" class="primary-btn">Generate Omni Reference Prompt</button>
+
+    <div id="statusText"></div>
+
+    <div id="resultSection" class="result-section" hidden>
+      <div class="result-header">
+        <span>Generated Prompt:</span>
+        <button type="button" id="copyBtn" class="copy-btn">Copy</button>
+      </div>
+      <textarea id="promptOutput" rows="14" readonly></textarea>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

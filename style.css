@@ -1,0 +1,451 @@
+* {
+  box-sizing: border-box;
+}
+
+/* DomoAI Sleek Dark Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(50, 236, 158, 0.65);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #0d0d0d;
+  color: #f4f4f5;
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px;
+  margin: 0;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 740px;
+  background: #1c1c1e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 26px;
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #ffffff;
+}
+
+.secondary-btn {
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* Upload Card */
+.upload-card {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.upload-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.clear-btn {
+  padding: 4px 10px;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: #b91c1c;
+}
+
+input[type="file"] {
+  width: 100%;
+  color: #d4d4d8;
+  font-size: 0.9rem;
+}
+
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.thumb-card {
+  position: relative;
+  width: 92px;
+  height: 108px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #141416;
+}
+
+.thumb-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb-badge {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #32ec9e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.thumb-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  background: rgba(220, 38, 38, 0.92);
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb-remove:hover {
+  background: #ef4444;
+}
+
+/* DomoAI Style Settings Panel & Discrete Tick Slider */
+.domo-panel {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.setting-block {
+  margin-bottom: 14px;
+}
+
+.duration-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.green-badge {
+  background: rgba(50, 236, 158, 0.15);
+  color: #32ec9e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.domo-slider-box {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 48px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+
+.domo-duration-num {
+  width: 28px;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.domo-discrete-track {
+  position: relative;
+  height: 24px;
+  flex: 1;
+  min-width: 0;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.domo-discrete-track input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+  z-index: 3;
+}
+
+.domo-ticks-row {
+  pointer-events: none;
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.domo-tick-slot {
+  display: flex;
+  height: 24px;
+  width: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.domo-tick-bar {
+  width: 2px;
+  height: 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: height 0.08s ease, background-color 0.08s ease;
+}
+
+.domo-thumb-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 4px;
+  height: 24px;
+}
+
+.domo-mint-thumb {
+  position: absolute;
+  top: 0;
+  left: 0%;
+  height: 24px;
+  width: 8px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background-color: #32EC9E;
+  box-shadow: 0 0 10px rgba(50, 236, 158, 0.35);
+  z-index: 2;
+}
+
+.pill-row {
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 4px;
+  border-radius: 12px;
+  flex-wrap: wrap;
+}
+
+.pill-opt {
+  flex: 1;
+  min-width: 48px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pill-opt:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pill-opt.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* Dividers & Inputs */
+.section-divider {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #32ec9e;
+  margin: 12px 0 12px 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.control-group {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+input[type="text"],
+select,
+textarea {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+select:focus,
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #32ec9e;
+}
+
+/* DomoAI Mint Green Primary Button */
+.primary-btn {
+  width: 100%;
+  padding: 14px;
+  background: #32ec9e;
+  color: #000000;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.15s ease;
+}
+
+.primary-btn:hover {
+  background: #39faaa;
+}
+
+.primary-btn:disabled {
+  background: #3f3f46;
+  color: #a1a1aa;
+  cursor: not-allowed;
+}
+
+#statusText {
+  margin-top: 14px;
+  text-align: center;
+  color: #a1a1aa;
+  font-size: 0.9rem;
+}
+
+.result-section {
+  margin-top: 18px;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.copy-btn {
+  padding: 6px 14px;
+  background: #32ec9e;
+  color: #000000;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: #39faaa;
+}
+
+textarea#promptOutput {
+  width: 100%;
+  line-height: 1.55;
+  resize: vertical;
+  background: #121214;
+  font-size: 0.9rem;
+}
