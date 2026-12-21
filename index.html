@@ -120,7 +120,7 @@
           <option value="Perching on Edge">Perching on Edge</option>
           <option value="Low Streetwear Crouch">Low Streetwear Crouch</option>
         </select>
-        <textarea rows="1" placeholder="Custom Pose (optional)..." style="resize: vertical;"></textarea>
+        <textarea rows="1" placeholder="" style="resize: vertical;"></textarea>
       </div>
 
       <div class="control-group">
@@ -159,7 +159,7 @@
           <option value="Cozy Relaxed Morning Look">Cozy Relaxed Morning Look</option>
           <option value="Mischievous Side-Eye">Mischievous Side-Eye</option>
         </select>
-        <textarea rows="1" placeholder="Custom Expression (optional)..." style="resize: vertical;"></textarea>
+        <textarea rows="1" placeholder="" style="resize: vertical;"></textarea>
       </div>
 
       <div class="control-group">
@@ -172,7 +172,7 @@
           <option value="Glance Away &amp; Soft Blink">Glance Away &amp; Soft Blink</option>
           <option value="Steady Gaze (No Blink)">Steady Gaze (No Blink)</option>
         </select>
-        <textarea rows="1" placeholder="Custom Blink / Eye Action (optional)..." style="resize: vertical;"></textarea>
+        <textarea rows="1" placeholder="" style="resize: vertical;"></textarea>
       </div>
 
       <div class="control-group">
@@ -184,7 +184,7 @@
           <option value="Confident Cinematic Voice">Confident Cinematic Voice</option>
           <option value="Natural Male Voice">Natural Male Voice</option>
         </select>
-        <textarea rows="1" placeholder="Custom Voice Tone (optional)..." style="resize: vertical;"></textarea>
+        <textarea rows="1" placeholder="" style="resize: vertical;"></textarea>
       </div>
     </div>
 
@@ -202,8 +202,10 @@
           <option value="Rear Three-Quarter (Right)">Rear Three-Quarter (Right)</option>
           <option value="Rear Three-Quarter (Left)">Rear Three-Quarter (Left)</option>
         </select>
-        <textarea id="act01" rows="1" placeholder="Action:" style="margin-bottom: 8px; resize: vertical;"></textarea>
-        <textarea id="talk01" rows="1" placeholder="Spoken Line:" style="resize: vertical;"></textarea>
+        <label for="act01">Action:</label>
+        <textarea id="act01" rows="1" placeholder="" style="margin-bottom: 8px; resize: vertical;"></textarea>
+        <label for="talk01">Spoken Line:</label>
+        <textarea id="talk01" rows="1" placeholder="" style="resize: vertical;"></textarea>
       </div>
 
       <div class="control-group">
@@ -216,8 +218,10 @@
           <option value="Rear Three-Quarter (Right)">Rear Three-Quarter (Right)</option>
           <option value="Rear Three-Quarter (Left)">Rear Three-Quarter (Left)</option>
         </select>
-        <textarea id="act12" rows="1" placeholder="Action:" style="margin-bottom: 8px; resize: vertical;"></textarea>
-        <textarea id="talk12" rows="1" placeholder="Spoken Line:" style="resize: vertical;"></textarea>
+        <label for="act12">Action:</label>
+        <textarea id="act12" rows="1" placeholder="" style="margin-bottom: 8px; resize: vertical;"></textarea>
+        <label for="talk12">Spoken Line:</label>
+        <textarea id="talk12" rows="1" placeholder="" style="resize: vertical;"></textarea>
       </div>
 
       <div class="control-group">
@@ -230,8 +234,10 @@
           <option value="Rear Three-Quarter (Right)">Rear Three-Quarter (Right)</option>
           <option value="Rear Three-Quarter (Left)">Rear Three-Quarter (Left)</option>
         </select>
-        <textarea id="act23" rows="1" placeholder="Action:" style="margin-bottom: 8px; resize: vertical;"></textarea>
-        <textarea id="talk23" rows="1" placeholder="Spoken Line:" style="resize: vertical;"></textarea>
+        <label for="act23">Action:</label>
+        <textarea id="act23" rows="1" placeholder="" style="margin-bottom: 8px; resize: vertical;"></textarea>
+        <label for="talk23">Spoken Line:</label>
+        <textarea id="talk23" rows="1" placeholder="" style="resize: vertical;"></textarea>
       </div>
 
       <div class="control-group">
@@ -244,15 +250,17 @@
           <option value="Rear Three-Quarter (Right)">Rear Three-Quarter (Right)</option>
           <option value="Rear Three-Quarter (Left)">Rear Three-Quarter (Left)</option>
         </select>
-        <textarea id="act34" rows="1" placeholder="Action:" style="margin-bottom: 8px; resize: vertical;"></textarea>
-        <textarea id="talk34" rows="1" placeholder="Spoken Line:" style="resize: vertical;"></textarea>
+        <label for="act34">Action:</label>
+        <textarea id="act34" rows="1" placeholder="" style="margin-bottom: 8px; resize: vertical;"></textarea>
+        <label for="talk34">Spoken Line:</label>
+        <textarea id="talk34" rows="1" placeholder="" style="resize: vertical;"></textarea>
       </div>
     </div>
 
     <!-- 5. Details -->
     <div class="section-divider">5. Details:</div>
     <div class="control-group">
-      <textarea id="extraNotes" rows="3" placeholder="Add scene details, outfit/hairstyle mixing rules, lighting, props, or custom instructions..." style="resize: vertical;"></textarea>
+      <textarea id="extraNotes" rows="1" placeholder="" style="resize: vertical;"></textarea>
     </div>
 
     <button type="button" id="generateBtn" class="primary-btn">Generate Omni Reference Prompt</button>
