@@ -16,7 +16,7 @@
     <!-- 1. Upload References -->
     <div class="upload-card">
       <div class="upload-header">
-        <label for="refImages" style="margin: 0;">1. Upload References:</label>
+        <label for="refImages" style="margin-bottom: 0; color: #32ec9e;">1. Upload References:</label>
         <button type="button" id="clearAllBtn" class="clear-btn" hidden>Clear All</button>
       </div>
       <input type="file" id="refImages" accept="image/*" multiple />
@@ -25,9 +25,7 @@
 
     <!-- 2. Video Settings -->
     <div class="domo-panel">
-      <div class="section-divider" style="margin-top: 0; padding-top: 0; border-top: none;">
-        2. Video Settings
-      </div>
+      <div class="section-divider" style="margin-top: 0; padding-top: 0; border-top: none;">2. Video Settings</div>
 
       <div class="setting-block">
         <label>Ratio</label>
@@ -43,7 +41,7 @@
 
       <div class="setting-block">
         <div class="duration-header">
-          <label for="durationSlider" style="margin: 0;">Duration</label>
+          <label for="durationSlider" style="margin-bottom: 0;">Duration</label>
           <span id="durationBadge" class="green-badge">4s (1.0s per clip)</span>
         </div>
         <div class="domo-slider-box">
@@ -58,21 +56,23 @@
         </div>
       </div>
 
-      <div class="setting-block">
-        <label>Resolution</label>
-        <div class="pill-row" id="resGroup">
-          <button type="button" class="pill-opt active" data-value="480P">480P</button>
-          <button type="button" class="pill-opt" data-value="720P">720P</button>
-          <button type="button" class="pill-opt" data-value="1080P">1080P</button>
-          <button type="button" class="pill-opt" data-value="4K">4K</button>
+      <div class="grid-2">
+        <div class="setting-block" style="margin-bottom: 0;">
+          <label>Resolution</label>
+          <div class="pill-row" id="resGroup">
+            <button type="button" class="pill-opt active" data-value="480P">480P</button>
+            <button type="button" class="pill-opt" data-value="720P">720P</button>
+            <button type="button" class="pill-opt" data-value="1080P">1080P</button>
+            <button type="button" class="pill-opt" data-value="4K">4K</button>
+          </div>
         </div>
-      </div>
 
-      <div class="setting-block" style="margin-bottom: 0;">
-        <label>Audio</label>
-        <div class="pill-row" id="audioGroup">
-          <button type="button" class="pill-opt active" data-value="ON">On</button>
-          <button type="button" class="pill-opt" data-value="OFF">Off</button>
+        <div class="setting-block" style="margin-bottom: 0;">
+          <label>Audio</label>
+          <div class="pill-row" id="audioGroup">
+            <button type="button" class="pill-opt active" data-value="ON">On</button>
+            <button type="button" class="pill-opt" data-value="OFF">Off</button>
+          </div>
         </div>
       </div>
     </div>
@@ -81,10 +81,9 @@
     <div class="section-divider">3. Pose, Expression, Blink &amp; Voice Tone</div>
 
     <div class="grid-2">
-      <!-- Pose -->
       <div class="control-group">
         <label for="poseSelect">Pose:</label>
-        <select id="poseSelect">
+        <select id="poseSelect" style="margin-bottom: 8px;">
           <option value="Standing Upright">Standing Upright</option>
           <option value="Standing Relaxed (Hip Shift)">Standing Relaxed (Hip Shift)</option>
           <option value="Standing (Hand in Pocket)">Standing (Hand in Pocket)</option>
@@ -96,14 +95,14 @@
           <option value="Leaning Back on Railing">Leaning Back on Railing</option>
           <option value="Slow Walk Forward">Slow Walk Forward</option>
           <option value="Casual Candid Walk">Casual Candid Walk</option>
-          <option value="Walk Away & Look Back">Walk Away &amp; Look Back</option>
+          <option value="Walk Away &amp; Look Back">Walk Away &amp; Look Back</option>
           <option value="Dynamic Mid-Stride Pose">Dynamic Mid-Stride Pose</option>
           <option value="Slow Torso Turn">Slow Torso Turn</option>
           <option value="Over-the-Shoulder Look Back">Over-the-Shoulder Look Back</option>
           <option value="Side Stance (Head Turned)">Side Stance (Head Turned)</option>
           <option value="Contrapposto Pose">Contrapposto Pose</option>
           <option value="Gentle Spin / Twirl">Gentle Spin / Twirl</option>
-          <option value="Half-Turn Spin & Pause">Half-Turn Spin &amp; Pause</option>
+          <option value="Half-Turn Spin &amp; Pause">Half-Turn Spin &amp; Pause</option>
           <option value="Hand Touching Hair">Hand Touching Hair</option>
           <option value="Running Fingers Through Hair">Running Fingers Through Hair</option>
           <option value="Hand Near Collarbone">Hand Near Collarbone</option>
@@ -121,13 +120,12 @@
           <option value="Perching on Edge">Perching on Edge</option>
           <option value="Low Streetwear Crouch">Low Streetwear Crouch</option>
         </select>
-        <textarea id="customPose" class="custom-field-input" rows="1" style="margin-top: 8px;"></textarea>
+        <textarea rows="1" placeholder="Custom Pose (optional)..." style="resize: vertical;"></textarea>
       </div>
 
-      <!-- Facial Expression -->
       <div class="control-group">
         <label for="expressionSelect">Facial Expression:</label>
-        <select id="expressionSelect">
+        <select id="expressionSelect" style="margin-bottom: 8px;">
           <option value="Cute Warm Smile">Cute Warm Smile</option>
           <option value="Soft Subtle Smile">Soft Subtle Smile</option>
           <option value="Radiant Joyful Smile">Radiant Joyful Smile</option>
@@ -138,7 +136,7 @@
           <option value="Playful Cute Pout">Playful Cute Pout</option>
           <option value="Cheeky Puffed-Cheek Cute">Cheeky Puffed-Cheek Cute</option>
           <option value="Playful Tongue-Out Grin">Playful Tongue-Out Grin</option>
-          <option value="Flirty Wink & Smile">Flirty Wink &amp; Smile</option>
+          <option value="Flirty Wink &amp; Smile">Flirty Wink &amp; Smile</option>
           <option value="Serene (Neutral)">Serene (Neutral)</option>
           <option value="Confident Fierce Gaze">Confident Fierce Gaze</option>
           <option value="Sultry Parted-Lip Gaze">Sultry Parted-Lip Gaze</option>
@@ -147,7 +145,7 @@
           <option value="Hearty Joyful Laugh">Hearty Joyful Laugh</option>
           <option value="Suppressed Cute Giggle">Suppressed Cute Giggle</option>
           <option value="Effortless Half-Smirk">Effortless Half-Smirk</option>
-          <option value="Knowing Smirk & Raised Brow">Knowing Smirk &amp; Raised Brow</option>
+          <option value="Knowing Smirk &amp; Raised Brow">Knowing Smirk &amp; Raised Brow</option>
           <option value="Dreamy Soft Look">Dreamy Soft Look</option>
           <option value="Wistful Romantic Gaze">Wistful Romantic Gaze</option>
           <option value="Thoughtful Distant Gaze">Thoughtful Distant Gaze</option>
@@ -161,34 +159,32 @@
           <option value="Cozy Relaxed Morning Look">Cozy Relaxed Morning Look</option>
           <option value="Mischievous Side-Eye">Mischievous Side-Eye</option>
         </select>
-        <textarea id="customExpression" class="custom-field-input" rows="1" style="margin-top: 8px;"></textarea>
+        <textarea rows="1" placeholder="Custom Expression (optional)..." style="resize: vertical;"></textarea>
       </div>
 
-      <!-- Blink & Eye Movement -->
       <div class="control-group">
         <label for="blinkSelect">Blink &amp; Eye Movement:</label>
-        <select id="blinkSelect">
+        <select id="blinkSelect" style="margin-bottom: 8px;">
           <option value="Natural Soft Blink">Natural Soft Blink</option>
           <option value="Slow Graceful Blink">Slow Graceful Blink</option>
           <option value="Two Quick Natural Blinks">Two Quick Natural Blinks</option>
           <option value="Cute Blink + Subtle Wink">Cute Blink + Subtle Wink</option>
-          <option value="Glance Away & Soft Blink">Glance Away &amp; Soft Blink</option>
+          <option value="Glance Away &amp; Soft Blink">Glance Away &amp; Soft Blink</option>
           <option value="Steady Gaze (No Blink)">Steady Gaze (No Blink)</option>
         </select>
-        <textarea id="customBlink" class="custom-field-input" rows="1" style="margin-top: 8px;"></textarea>
+        <textarea rows="1" placeholder="Custom Blink / Eye Action (optional)..." style="resize: vertical;"></textarea>
       </div>
 
-      <!-- Voice Tone -->
       <div class="control-group">
         <label for="voiceStyle">Voice Tone:</label>
-        <select id="voiceStyle">
+        <select id="voiceStyle" style="margin-bottom: 8px;">
           <option value="Natural Warm Female Voice">Natural Warm Female Voice</option>
           <option value="Playful Upbeat Voice">Playful Upbeat Voice</option>
           <option value="Soft Gentle Tone">Soft Gentle Tone</option>
           <option value="Confident Cinematic Voice">Confident Cinematic Voice</option>
           <option value="Natural Male Voice">Natural Male Voice</option>
         </select>
-        <textarea id="customVoice" class="custom-field-input" rows="1" style="margin-top: 8px;"></textarea>
+        <textarea rows="1" placeholder="Custom Voice Tone (optional)..." style="resize: vertical;"></textarea>
       </div>
     </div>
 
@@ -196,10 +192,9 @@
     <div class="section-divider">4. 4-Clip Timeline: Camera View, Action &amp; Spoken Line</div>
 
     <div class="grid-2">
-      <!-- Clip 1 -->
       <div class="control-group">
         <label id="labelCam1" for="cam01">0.0–1.0s:</label>
-        <select id="cam01">
+        <select id="cam01" style="margin-bottom: 8px;">
           <option value="Front View">Front View</option>
           <option value="Front Three-Quarter (Right)">Front Three-Quarter (Right)</option>
           <option value="Front Three-Quarter (Left)">Front Three-Quarter (Left)</option>
@@ -207,14 +202,13 @@
           <option value="Rear Three-Quarter (Right)">Rear Three-Quarter (Right)</option>
           <option value="Rear Three-Quarter (Left)">Rear Three-Quarter (Left)</option>
         </select>
-        <input type="text" id="act01" placeholder="Action:" style="margin-top: 8px;" />
-        <input type="text" id="talk01" placeholder="Spoken Line:" style="margin-top: 8px;" />
+        <textarea id="act01" rows="1" placeholder="Action:" style="margin-bottom: 8px; resize: vertical;"></textarea>
+        <textarea id="talk01" rows="1" placeholder="Spoken Line:" style="resize: vertical;"></textarea>
       </div>
 
-      <!-- Clip 2 -->
       <div class="control-group">
         <label id="labelCam2" for="cam12">1.0–2.0s:</label>
-        <select id="cam12">
+        <select id="cam12" style="margin-bottom: 8px;">
           <option value="Front View">Front View</option>
           <option value="Front Three-Quarter (Right)">Front Three-Quarter (Right)</option>
           <option value="Front Three-Quarter (Left)">Front Three-Quarter (Left)</option>
@@ -222,14 +216,13 @@
           <option value="Rear Three-Quarter (Right)">Rear Three-Quarter (Right)</option>
           <option value="Rear Three-Quarter (Left)">Rear Three-Quarter (Left)</option>
         </select>
-        <input type="text" id="act12" placeholder="Action:" style="margin-top: 8px;" />
-        <input type="text" id="talk12" placeholder="Spoken Line:" style="margin-top: 8px;" />
+        <textarea id="act12" rows="1" placeholder="Action:" style="margin-bottom: 8px; resize: vertical;"></textarea>
+        <textarea id="talk12" rows="1" placeholder="Spoken Line:" style="resize: vertical;"></textarea>
       </div>
 
-      <!-- Clip 3 -->
       <div class="control-group">
         <label id="labelCam3" for="cam23">2.0–3.0s:</label>
-        <select id="cam23">
+        <select id="cam23" style="margin-bottom: 8px;">
           <option value="Front View">Front View</option>
           <option value="Front Three-Quarter (Right)">Front Three-Quarter (Right)</option>
           <option value="Front Three-Quarter (Left)">Front Three-Quarter (Left)</option>
@@ -237,14 +230,13 @@
           <option value="Rear Three-Quarter (Right)">Rear Three-Quarter (Right)</option>
           <option value="Rear Three-Quarter (Left)">Rear Three-Quarter (Left)</option>
         </select>
-        <input type="text" id="act23" placeholder="Action:" style="margin-top: 8px;" />
-        <input type="text" id="talk23" placeholder="Spoken Line:" style="margin-top: 8px;" />
+        <textarea id="act23" rows="1" placeholder="Action:" style="margin-bottom: 8px; resize: vertical;"></textarea>
+        <textarea id="talk23" rows="1" placeholder="Spoken Line:" style="resize: vertical;"></textarea>
       </div>
 
-      <!-- Clip 4 -->
       <div class="control-group">
         <label id="labelCam4" for="cam34">3.0–4.0s:</label>
-        <select id="cam34">
+        <select id="cam34" style="margin-bottom: 8px;">
           <option value="Front View">Front View</option>
           <option value="Front Three-Quarter (Right)">Front Three-Quarter (Right)</option>
           <option value="Front Three-Quarter (Left)">Front Three-Quarter (Left)</option>
@@ -252,26 +244,26 @@
           <option value="Rear Three-Quarter (Right)">Rear Three-Quarter (Right)</option>
           <option value="Rear Three-Quarter (Left)">Rear Three-Quarter (Left)</option>
         </select>
-        <input type="text" id="act34" placeholder="Action:" style="margin-top: 8px;" />
-        <input type="text" id="talk34" placeholder="Spoken Line:" style="margin-top: 8px;" />
+        <textarea id="act34" rows="1" placeholder="Action:" style="margin-bottom: 8px; resize: vertical;"></textarea>
+        <textarea id="talk34" rows="1" placeholder="Spoken Line:" style="resize: vertical;"></textarea>
       </div>
     </div>
 
     <!-- 5. Details -->
     <div class="section-divider">5. Details:</div>
     <div class="control-group">
-      <textarea id="extraNotes" rows="3"></textarea>
+      <textarea id="extraNotes" rows="3" placeholder="Add scene details, outfit/hairstyle mixing rules, lighting, props, or custom instructions..." style="resize: vertical;"></textarea>
     </div>
 
     <button type="button" id="generateBtn" class="primary-btn">Generate Omni Reference Prompt</button>
-    <div id="statusText"></div>
+    <p id="statusText"></p>
 
     <div id="resultSection" class="result-section" hidden>
       <div class="result-header">
         <span>Generated Prompt:</span>
         <button type="button" id="copyBtn" class="copy-btn">Copy</button>
       </div>
-      <textarea id="promptOutput" rows="12" readonly></textarea>
+      <textarea id="promptOutput" rows="14" readonly></textarea>
     </div>
   </div>
 
