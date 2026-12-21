@@ -247,16 +247,15 @@ generateBtn.addEventListener('click', async () => {
   const iv = getTimelineIntervals();
 
   const getCustomOrSelect = (sel) => {
-  const customBox = sel?.parentElement?.querySelector('textarea, input[type="text"]');
-  const customText = customBox ? customBox.value.trim() : '';
-  return customText || sel.value;
+    const customBox = sel?.parentElement?.querySelector('textarea, input[type="text"]');
+    const customText = customBox ? customBox.value.trim() : '';
+    return customText || sel.value;
   };
 
   const pose = getCustomOrSelect(poseSelect);
   const expression = getCustomOrSelect(expressionSelect);
   const blink = getCustomOrSelect(blinkSelect);
   const voice = getCustomOrSelect(voiceStyle);
-
 
   const cameras = {
     s1: cam01.value,
@@ -290,11 +289,11 @@ generateBtn.addEventListener('click', async () => {
   const ratioTag = ratio === 'Auto' ? 'Aspect ratio matching the reference image' : ratio;
 
   const visionInstructions = hasImages
-    ? `Carefully inspect ALL ${uploadedImages.length} attached reference image(s), referring to them strictly using DomoAI's native tags: @Image 1 through @Image ${uploadedImages.length}.
+    ? `Carefully inspect ALL ${uploadedImages.length} attached reference image(s) to extract visual details, but NEVER write "@Image 1", "@Image 2", "Image 1", or any image numbers/tags anywhere in your final output. Create pure, self-contained visual descriptions with zero @Image references so the prompt works standalone without image-index tags.
 CRITICAL MULTI-IMAGE MERGING RULES:
-1. Tight Head-Crop Hairstyle Rule: If ANY uploaded image is a close-up head, face, or profile crop (showing mainly the head and hair with little or no outfit), treat that image as the SOLE HAIRSTYLE REFERENCE. Completely replace the main subject's original hair with the exact hairstyle, cut, texture, and hair color from that close-up head image (e.g., "Use the subject and outfit from @Image 1, replacing her hair completely with the short pixie undercut from @Image 5"). Never keep the original hair from the outfit photo when a head crop is provided.
-2. Outfit & Props: Detect the exact garments, textures, and colors from the body/outfit reference image(s) (do not invent shoes if feet are cropped out).
-3. Environment & Lighting: Synthesize the background elements across the scene/architecture images.`
+1. Tight Head-Crop Hairstyle Rule: If ANY uploaded image is a close-up head, face, or profile crop (showing mainly the head and hair with little or no outfit), treat that image as the SOLE HAIRSTYLE REFERENCE. Describe the subject with that exact hairstyle, cut, texture, and hair color exclusively, and never mention or keep the original hair from the outfit photo.
+2. Outfit & Props: Describe the exact garments, gear, weapons, textures, and colors detected across the outfit/prop reference image(s) in pure visual detail (do not invent shoes if feet are cropped out).
+3. Environment & Lighting: Synthesize and describe the background architecture, mood, and lighting across the scene reference images without referencing image numbers.`
     : `Generate the subject, outfit, hair, props, and environment purely from the user's custom description below.`;
 
   let soundSectionInstructions = '';
@@ -317,7 +316,7 @@ ${extraDirection}
 - Base Model Pose: ${pose}
 - Facial Expression: ${expression}
 - Blink & Eye Action: ${blink}
-- Important Writing Rule: Automatically fix any spelling/grammar typos in the Story Actions and rewrite them into vivid, natural cinematic action prose (including realistic hair and clothing physics), while keeping any Spoken Lines in quotes exact.
+- Important Writing Rule: Automatically fix any spelling/grammar typos in the Story Actions and rewrite them into vivid, natural cinematic action prose (including realistic hair and clothing physics), while keeping any Spoken Lines in quotes exact. NEVER output "@Image" or image numbers anywhere.
 - ${iv.t1} Camera View: ${cameras.s1}${actions.s1 ? ` | Story Action: ${actions.s1}` : ''}${talks.s1 ? ` | Spoken Line: "${talks.s1}"` : ' | (No speech)'}
 - ${iv.t2} Camera View: ${cameras.s2}${actions.s2 ? ` | Story Action: ${actions.s2}` : ''}${talks.s2 ? ` | Spoken Line: "${talks.s2}"` : ' | (No speech)'}
 - ${iv.t3} Camera View: ${cameras.s3}${actions.s3 ? ` | Story Action: ${actions.s3}` : ''}${talks.s3 ? ` | Spoken Line: "${talks.s3}"` : ' | (No speech)'}
@@ -387,11 +386,16 @@ Output ONLY the prompt in the format above with no extra commentary.`;
     }
 
     const outputStep = data.steps?.find((s) => s.type === 'model_output');
-    const generatedPrompt = outputStep?.content?.find((c) => c.type === 'text')?.text?.trim();
+    const rawPrompt = outputStep?.content?.find((c) => c.type === 'text')?.text?.trim();
 
-    if (!generatedPrompt) {
+    if (!rawPrompt) {
       throw new Error('No prompt text was returned by Gemini.');
     }
+
+    const generatedPrompt = rawPrompt
+      .replace(/\s*(?:inspired by|matching|from|in|of|per|via)?\s*@?Image\s*#?\d+(?:\s*(?:and|&|,)\s*@?Image\s*#?\d+)*/gi, '')
+      .replace(/\s+([,.;:])/g, '$1')
+      .trim();
 
     statusText.textContent = '';
     promptOutput.value = generatedPrompt;
