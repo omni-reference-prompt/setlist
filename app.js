@@ -234,32 +234,6 @@ styleDropdowns.forEach((sel) => {
   customBox.addEventListener('blur', () => updateLock(false));
 });
 
-const allCustomTextboxes = [act01, act12, act23, act34, talk01, talk12, talk23, talk34, extraNotes];
-
-function setDropdownState(selectList, isDisabled) {
-  selectList.forEach((sel) => {
-    if (!sel) return;
-    sel.disabled = isDisabled;
-    sel.style.opacity = isDisabled ? '0.4' : '1';
-    sel.style.filter = isDisabled ? 'blur(1px)' : 'none';
-    sel.style.pointerEvents = isDisabled ? 'none' : 'auto';
-    sel.style.transition = 'opacity 0.2s ease, filter 0.2s ease';
-  });
-}
-
-function syncDropdownLock(isFocused = false) {
-  const anyTextFilled = allCustomTextboxes.some((box) => box && box.value.trim().length > 0);
-  const shouldLock = isFocused || anyTextFilled;
-  setDropdownState(styleDropdowns, shouldLock);
-}
-
-allCustomTextboxes.forEach((box) => {
-  if (!box) return;
-  box.addEventListener('focus', () => syncDropdownLock(true));
-  box.addEventListener('input', () => syncDropdownLock(document.activeElement === box));
-  box.addEventListener('blur', () => syncDropdownLock(false));
-});
-
 generateBtn.addEventListener('click', async () => {
   if (!API_KEY) {
     alert('Paste your Gemini API key into line 1 of app.js first!');
