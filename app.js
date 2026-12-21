@@ -411,6 +411,6 @@ copyBtn.addEventListener('click', async () => {
   await navigator.clipboard.writeText(promptOutput.value);
   copyBtn.textContent = 'Copied!';
   setTimeout(() => {
-    copyBtn.textContent = 'Copy Prompt';
+    copyBtn.textContent = 'Copy';
   }, 2000);
 });
