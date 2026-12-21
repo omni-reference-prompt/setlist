@@ -409,7 +409,7 @@ Output ONLY the prompt in the format above with no extra commentary.`;
 copyBtn.addEventListener('click', async () => {
   if (!promptOutput.value) return;
   await navigator.clipboard.writeText(promptOutput.value);
-  copyBtn.textContent = 'Copied!';
+  copyBtn.textContent = 'Copied';
   setTimeout(() => {
     copyBtn.textContent = 'Copy';
   }, 2000);
