@@ -213,9 +213,56 @@ randomBtn.addEventListener('click', () => {
   });
 });
 
+const styleDropdowns = [poseSelect, expressionSelect, blinkSelect, voiceStyle];
+
+styleDropdowns.forEach((sel) => {
+  if (!sel || !sel.parentElement) return;
+  const customBox = sel.parentElement.querySelector('textarea, input[type="text"]');
+  if (!customBox) return;
+
+  const updateLock = (isFocused = false) => {
+    const shouldLock = isFocused || customBox.value.trim().length > 0;
+    sel.disabled = shouldLock;
+    sel.style.opacity = shouldLock ? '0.4' : '1';
+    sel.style.filter = shouldLock ? 'grayscale(100%)' : 'none';
+    sel.style.pointerEvents = shouldLock ? 'none' : 'auto';
+    sel.style.transition = 'opacity 0.2s ease, filter 0.2s ease';
+  };
+
+  customBox.addEventListener('focus', () => updateLock(true));
+  customBox.addEventListener('input', () => updateLock(document.activeElement === customBox));
+  customBox.addEventListener('blur', () => updateLock(false));
+});
+
+const allCustomTextboxes = [act01, act12, act23, act34, talk01, talk12, talk23, talk34, extraNotes];
+
+function setDropdownState(selectList, isDisabled) {
+  selectList.forEach((sel) => {
+    if (!sel) return;
+    sel.disabled = isDisabled;
+    sel.style.opacity = isDisabled ? '0.4' : '1';
+    sel.style.filter = isDisabled ? 'blur(1px)' : 'none';
+    sel.style.pointerEvents = isDisabled ? 'none' : 'auto';
+    sel.style.transition = 'opacity 0.2s ease, filter 0.2s ease';
+  });
+}
+
+function syncDropdownLock(isFocused = false) {
+  const anyTextFilled = allCustomTextboxes.some((box) => box && box.value.trim().length > 0);
+  const shouldLock = isFocused || anyTextFilled;
+  setDropdownState(styleDropdowns, shouldLock);
+}
+
+allCustomTextboxes.forEach((box) => {
+  if (!box) return;
+  box.addEventListener('focus', () => syncDropdownLock(true));
+  box.addEventListener('input', () => syncDropdownLock(document.activeElement === box));
+  box.addEventListener('blur', () => syncDropdownLock(false));
+});
+
 generateBtn.addEventListener('click', async () => {
-  if (!API_KEY || API_KEY === 'PASTE_YOUR_NEW_AIza_KEY_HERE') {
-    alert('Please paste your Gemini API key into line 2 of app.js first!');
+  if (!API_KEY) {
+    alert('Paste your Gemini API key into line 1 of app.js first!');
     return;
   }
 
@@ -225,10 +272,17 @@ generateBtn.addEventListener('click', async () => {
   const audioMode = getPillValue('audioGroup');
   const iv = getTimelineIntervals();
 
-  const pose = poseSelect.value;
-  const expression = expressionSelect.value;
-  const blink = blinkSelect.value;
-  const voice = voiceStyle.value;
+  const getCustomOrSelect = (sel) => {
+  const customBox = sel?.parentElement?.querySelector('textarea, input[type="text"]');
+  const customText = customBox ? customBox.value.trim() : '';
+  return customText || sel.value;
+  };
+
+  const pose = getCustomOrSelect(poseSelect);
+  const expression = getCustomOrSelect(expressionSelect);
+  const blink = getCustomOrSelect(blinkSelect);
+  const voice = getCustomOrSelect(voiceStyle);
+
 
   const cameras = {
     s1: cam01.value,
@@ -315,19 +369,18 @@ ${audioMode === 'OFF' ? 'Silent video (Audio Off).' : hasAnyDialogue ? `Voice ($
 
 Output ONLY the prompt in the format above with no extra commentary.`;
 
-  const parts = [];
+  const inputContent = [];
   if (hasImages) {
     uploadedImages.forEach((img, idx) => {
-      parts.push({ text: `@Image ${idx + 1}:` });
-      parts.push({
-        inline_data: {
-          mime_type: img.mimeType,
-          data: img.data
-        }
+      inputContent.push({ type: 'text', text: `@Image ${idx + 1}:` });
+      inputContent.push({
+        type: 'image',
+        mime_type: img.mimeType,
+        data: img.data
       });
     });
   }
-  parts.push({ text: promptText });
+  inputContent.push({ type: 'text', text: promptText });
 
   generateBtn.disabled = true;
   resultSection.hidden = true;
@@ -337,14 +390,17 @@ Output ONLY the prompt in the format above with no extra commentary.`;
 
   try {
     const host = ['generativelanguage', 'googleapis', 'com'].join('.');
-    const endpoint = `https://${host}/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${API_KEY}`;
+    const endpoint = `https://${host}/v1beta/interactions?key=${API_KEY}`;
 
     const response = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json'
+      },
       body: JSON.stringify({
-        contents: [{ parts }],
-        generationConfig: {
+        model: 'gemini-3.5-flash-lite',
+        input: inputContent,
+        generation_config: {
           temperature: 1.05
         }
       })
@@ -356,7 +412,9 @@ Output ONLY the prompt in the format above with no extra commentary.`;
       throw new Error(data.error?.message || 'Failed to generate prompt.');
     }
 
-    const generatedPrompt = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    const outputStep = data.steps?.find((s) => s.type === 'model_output');
+    const generatedPrompt = outputStep?.content?.find((c) => c.type === 'text')?.text?.trim();
+
     if (!generatedPrompt) {
       throw new Error('No prompt text was returned by Gemini.');
     }
