@@ -396,7 +396,7 @@ Output ONLY the prompt in the format above with no extra commentary.`;
     statusText.textContent = '';
     promptOutput.value = generatedPrompt;
     resultSection.hidden = false;
-    copyBtn.textContent = 'Copy Prompt';
+    copyBtn.textContent = 'Copy';
 
   } catch (err) {
     console.error(err);
